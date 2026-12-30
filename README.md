@@ -94,3 +94,8 @@ The recipe cleaner takes text you paste and keeps only the ingredients and steps
 ## Disclaimer
 
 This app is not responsible for what you buy. It is your responsibility to make sure an item meets your own dietary restrictions. Prices, stock and ingredients can change. This is a student project and is not affiliated with any store.
+
+## Credits
+
+Thymely was thought up by **Katherine Lau** and **Simona Grignano**, students at the University of Waterloo.
+
