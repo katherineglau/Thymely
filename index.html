@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thymely</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23f4efdc'/%3E%3Cpath d='M6 20C9 15 13 10 18 5' fill='none' stroke='%235f7340' stroke-width='1.6' stroke-linecap='round'/%3E%3Cg fill='%235f7340'%3E%3Cellipse cx='8' cy='13' rx='3' ry='1.5' transform='rotate(35 8 13)'/%3E%3Cellipse cx='13' cy='15' rx='3' ry='1.5' transform='rotate(10 13 15)'/%3E%3Cellipse cx='12' cy='8' rx='3' ry='1.5' transform='rotate(35 12 8)'/%3E%3Cellipse cx='17' cy='10' rx='3' ry='1.5' transform='rotate(10 17 10)'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><a class="brand" href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21C9 15 13 10 19 4" fill="none" stroke="#7d8f55" stroke-width="1.600" stroke-linecap="round"/><g fill="#8a9c62"><ellipse cx="8" cy="13.500" rx="3.200" ry="1.700" transform="rotate(20 8 13.500)"/><ellipse cx="12.500" cy="15.500" rx="3.200" ry="1.700" transform="rotate(75 12.500 15.500)"/><ellipse cx="11.500" cy="9" rx="3" ry="1.600" transform="rotate(15 11.500 9)"/><ellipse cx="16.500" cy="11" rx="3" ry="1.600" transform="rotate(75 16.500 11)"/></g><g fill="#8a9c62"><ellipse cx="19.800" cy="3.200" rx="2.300" ry="1.300" transform="rotate(-48 19.800 3.200)"/><ellipse cx="15.200" cy="5.600" rx="2.600" ry="1.400" transform="rotate(10 15.200 5.600)"/><ellipse cx="19.500" cy="7.600" rx="2.600" ry="1.400" transform="rotate(75 19.500 7.600)"/></g></svg>Thymely<span>Lettuce save.</span></a><div class="top-row"><h1 id="heading"></h1><a id="tab-you" href="#profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 4-7 8-7s8 2 8 7"/></svg><span>Profile</span></a></div>
+<nav id="subtabs" aria-label="In this tab"></nav>
+<div id="search"><input id="q" type="search" aria-label="Search for a grocery item" placeholder="Try chicken, rice or eggs" autocomplete="off" list="items"><datalist id="items"></datalist>
+<div id="picks" aria-label="Items you can try"></div></div></header>
+<p class="sample" id="sample"></p>
+<main>
+<p class="fit" id="fit"><span id="fit-text"></span> <a href="#profile">Change</a></p>
+<section id="home-view" hidden></section>
+<section id="recipes-view" hidden>
+<div id="cookbook">
+<input id="recipe-q" type="search" aria-label="Search recipes by name or ingredient" placeholder="Search by name or ingredient" autocomplete="off">
+<fieldset class="courses"><legend>What are you having?</legend><div id="courses" class="pills"></div></fieldset>
+<details id="kitchen"><summary>Filters<span id="pantry-now"></span></summary><label class="most" for="most">Spend at most <span>$<input id="most" type="number" inputmode="decimal" min="0" max="999" step="any" placeholder="Any"></span></label>
+<h3>What's in your kitchen?</h3><label class="switch" for="only"><input type="checkbox" id="only">Only what I can make now</label><div id="pantry" class="pills"></div></details>
+<div id="recipe-list" class="cards"></div><button type="button" id="more" hidden></button><button type="button" id="maybe" hidden></button><p class="hint" id="recipes-hidden"></p>
+</div>
+<div id="recipe" hidden></div></section>
+<section id="saved-view" hidden><div id="mine"></div>
+<div class="cleaner"><h2>Save a recipe from a website</h2><p>Copy the whole page and paste it here. We cut the long story and keep the ingredients, steps and equipment.</p>
+<textarea id="paste" rows="7" aria-label="Paste a recipe page" placeholder="Select all, copy, then paste here"></textarea>
+<button type="button" class="main" id="clean-go">Show just the recipe</button><div id="cleaned" aria-live="polite"></div></div></section>
+<section id="plan-view" hidden>
+<p>Tap Add to pick a meal for that day. Tap a planned meal to save leftovers for later days.</p>
+<div class="planner" id="planner"><div class="traybox"><div class="pills" id="tray-meals"><button type="button" data-tray="b">Breakfast</button><button type="button" data-tray="l">Lunch</button><button type="button" data-tray="d">Dinner</button><button type="button" data-tray="s">Snack</button><button type="button" data-tray="x">Side dish</button><button type="button" data-tray="t">Dessert</button></div>
+<input id="tray-q" type="search" aria-label="Search recipes" placeholder="Search recipes" autocomplete="off"><div id="tray"></div>
+<p id="held" hidden><span id="held-text"></span> <button type="button" id="held-stop">Cancel</button></p></div>
+<div><div class="bar"><h2 id="week"></h2><div class="ctl"><button type="button" id="week-back">Earlier</button><button type="button" id="week-next">Later</button></div></div><div id="days"></div></div></div>
+<p id="to-list"></p></section>
+<section id="feed-view" hidden><div class="gate" id="feed-gate" hidden></div><div id="feed-main"><p class="preview"><strong>Preview.</strong> These friends are made up. What you add stays on this device and nobody else can see it.</p>
+<button type="button" class="main" id="share-open">Share a photo</button><div id="feed"></div></div></section>
+<section id="friends-view" hidden><div class="gate" id="friends-gate" hidden></div><div id="friends-main"><p class="preview"><strong>Preview.</strong> These friends are made up.</p><p id="my-week"></p><div id="me-card"></div><ul id="people"></ul>
+<div id="adding"><h2>Adding friends</h2><p>In the real version you would send a friend your invite code, and they would have to accept. Nobody could find you by searching.</p></div></div></section>
+<section id="list-view" hidden><form id="list-add"><label for="list-q">Add something<input id="list-q" maxlength="60" autocomplete="off" placeholder="Rice, eggs, dish soap" list="foods"></label><button class="main">Add</button><datalist id="foods"></datalist></form><div id="budget"></div><div id="shopping"></div></section>
+<section id="goals-view" hidden>
+<div id="goal-days" aria-label="Pick a day"></div>
+<div id="goal-now"></div>
+<div class="find"><h2>Add what you ate</h2><input id="food-q" type="search" aria-label="Search foods and recipes" placeholder="Try egg, rice or chicken" autocomplete="off"><ul id="food-found"></ul><button type="button" id="food-else">Ate something that isn't here? Add it</button></div>
+<div id="goal-plan"></div><div id="goal-log"></div><div id="goal-ideas"></div>
+<p class="note">Estimates, not medical advice. If counting starts to feel stressful, <a target="_blank" rel="noopener" href="https://nedic.ca/">NEDIC</a> offers free, confidential support in Canada at 1-866-633-4220.</p>
+<p class="note">Food numbers come from <a target="_blank" rel="noopener" href="https://fdc.nal.usda.gov/">USDA FoodData Central</a>. Brands differ, so go by the label when you have one.</p></section>
+<section id="targets-view" hidden><div id="goal-edit"><h2>What to track</h2><p class="sub">Tick what you want to count, then set your own numbers.</p><div id="goal-rows"></div><p id="goal-note" class="best" role="status"></p>
+<h3>Not sure what to aim for?</h3><p class="sub">Get a starting point, then adjust it. We use these numbers once and don't save them.</p>
+<form id="calc" novalidate><label for="calc-want">I want to<select id="calc-want"><option value="same">Stay about the same</option><option value="muscle">Build muscle</option><option value="lose">Lose weight slowly</option></select></label>
+<label for="calc-move">I exercise<select id="calc-move"><option value="1.2">Rarely</option><option value="1.375">1 to 3 days a week</option><option value="1.55">3 to 5 days a week</option><option value="1.725">6 to 7 days a week</option></select></label>
+<label for="calc-age">Age<input id="calc-age" type="number" inputmode="numeric" min="19" max="80"></label><fieldset class="height"><legend>Height</legend><label for="calc-ft"><input id="calc-ft" type="number" inputmode="numeric" min="4" max="7" aria-label="Height, feet">ft</label><label for="calc-in"><input id="calc-in" type="number" inputmode="decimal" min="0" max="11.9" step="any" aria-label="Height, inches">in</label></fieldset><label for="calc-lb">Weight in pounds<input id="calc-lb" type="number" inputmode="decimal"></label>
+<label for="calc-sex">Formula<select id="calc-sex"><option value="x">Average of both</option><option value="f">Female</option><option value="m">Male</option></select></label>
+<button class="main">Suggest goals</button></form><p id="calc-out" role="status"></p></div>
+<p class="note">These numbers are estimates, not medical advice. If you are pregnant, have a health condition or have had an eating disorder, get your goals from a doctor or dietitian. You can untick calories and still track the rest. If counting starts to feel stressful, <a target="_blank" rel="noopener" href="https://nedic.ca/">NEDIC</a> offers free, confidential support in Canada at 1-866-633-4220.</p></section>
+<section id="compare-view" hidden>
+<h2 id="title" aria-live="polite"></h2>
+<details id="refine"><summary>Filter and sort<span id="refine-now"></span></summary><label for="sort">Best deal means<select id="sort"><option value="unit">Lowest unit price</option><option value="price">Lowest shelf price</option></select></label>
+<div id="filters"></div></details>
+<div id="out"></div></section>
+<section id="stores-view" hidden>
+<div class="locator"><div><div id="map"></div><p class="sub" id="mapnote">Each square is 1 km. Pin positions are approximate.</p></div><div id="list"></div></div>
+<div id="store"></div></section>
+<section id="rewards-view" hidden></section>
+<section id="profile-view" hidden>
+<p id="step-now" class="sub"></p>
+<fieldset id="colour-set"><legend>Pick your colour</legend><p class="sub">It changes the whole app.</p><div id="colours"></div></fieldset>
+<div class="step" data-step="1"><label for="nick" class="nick">What should we call you? (optional)<input id="nick" maxlength="20" autocomplete="off" placeholder="A nickname is fine"></label>
+<fieldset><legend>I eat</legend><p class="sub">Pick any that apply, or none.</p><div id="diets" class="pills"></div></fieldset></div>
+<div class="step" data-step="2"><fieldset><legend>I'm allergic to</legend><p class="sub">We hide foods that list these. Always read the label too.</p><div id="allergies" class="pills"></div>
+<div class="other"><label for="own-q">Other (please specify)<input id="own-q" maxlength="60" autocomplete="off" placeholder="Corn, garlic, strawberries"></label><button type="button" class="main" id="own-add">Add</button></div><div id="own-list" class="pills"></div><p id="own-note" class="sub" role="status"></p></fieldset></div>
+<div class="step" data-step="3"><fieldset><legend>In my kitchen I have</legend><p class="sub">We hide recipes that need anything else.</p><div id="gear" class="pills"></div></fieldset></div>
+<div class="step" data-step="4"><fieldset><legend>Before you start</legend><ul class="terms"><li><strong>Things here can be wrong.</strong> Thymely is a student project. Prices, recipes, allergens and nutrition numbers can have mistakes or be out of date.</li><li><strong>We can't promise that a food is safe for you.</strong> If you have an allergy or a dietary need, read the full label every time, and ask the store if you're not sure.</li><li><strong>It isn't medical advice.</strong> Talk to a doctor or dietitian about your health.</li><li><strong>You are responsible</strong> for what you buy, cook and eat, and for checking that it fits your own dietary needs.</li><li><strong>As far as the law allows</strong>, Thymely and the people who made it are not responsible for any loss or harm from using it.</li></ul><label class="agree" for="agree"><input type="checkbox" id="agree"><span>I have read this, I understand it, and I agree.</span></label><p class="sub">Under 18? Please read this with a parent or guardian first.</p><p id="agree-note" class="best" role="alert"></p></fieldset></div>
+<div class="ctl" id="setup-buttons"><button type="button" class="main" id="next">Next</button><button type="button" id="back">Back</button><button type="button" id="skip">Skip for now</button></div>
+<details id="agreed"><summary>What you agreed to<span id="agreed-on"></span></summary><ul class="terms"><li><strong>Things here can be wrong.</strong> Thymely is a student project. Prices, recipes, allergens and nutrition numbers can have mistakes or be out of date.</li><li><strong>We can't promise that a food is safe for you.</strong> If you have an allergy or a dietary need, read the full label every time, and ask the store if you're not sure.</li><li><strong>It isn't medical advice.</strong> Talk to a doctor or dietitian about your health.</li><li><strong>You are responsible</strong> for what you buy, cook and eat, and for checking that it fits your own dietary needs.</li><li><strong>As far as the law allows</strong>, Thymely and the people who made it are not responsible for any loss or harm from using it.</li></ul></details>
+<div class="tell"><div><h2>Help us improve</h2><p>Have an idea, or did something go wrong?</p></div><button type="button" class="main" data-suggest>Suggest something</button></div>
+<div id="privacy"><h2>Your privacy</h2><p id="privacy-text">Your profile stays on this device. We have no accounts, and we never see your diet, allergies, food log or location. If you send a suggestion, we only get the words you write.</p><button type="button" id="erase">Erase everything</button></div></section>
+<p class="note" id="note">You are responsible for what you buy and cook. "Not verified" means the listing doesn't say, so check the label for ingredients and "may contain" warnings, or ask the store.</p></main>
+<dialog id="sheet" aria-labelledby="sheet-title"><div class="sheet"><div class="bar"><h2 id="sheet-title"></h2><button type="button" id="sheet-close">Close</button></div><p class="sub" id="sheet-date"></p><ul id="sheet-list"></ul><a id="sheet-more" href="#compare">Compare side by side</a></div></dialog>
+<dialog id="meal-sheet" aria-labelledby="meal-title"><div class="sheet"><div class="bar"><h2 id="meal-title"></h2><button type="button" id="meal-close">Close</button></div><div id="meal-body"></div></div></dialog>
+<dialog id="pick" aria-labelledby="pick-title"><div class="sheet"><div class="bar"><h2 id="pick-title"></h2><button type="button" id="pick-close">Close</button></div><input id="pick-q" type="search" aria-label="Search recipes" placeholder="Search recipes" autocomplete="off"><ul id="pick-list"></ul></div></dialog>
+<dialog id="share" aria-labelledby="share-title"><div class="sheet"><div class="bar"><h2 id="share-title">Share a photo</h2><button type="button" id="share-close">Close</button></div>
+<form id="share-form" novalidate><div id="photo-now"></div><label class="choose" for="photo"><span id="photo-pick">Choose a photo</span><input id="photo" type="file" accept="image/*"></label>
+<label for="share-text">Say something<input id="share-text" maxlength="280" autocomplete="off" placeholder="What did you eat?"></label>
+<label for="share-recipe">Used a recipe from here? (optional)<input id="share-recipe" autocomplete="off" list="recipe-names" placeholder="Start typing a name"></label><datalist id="recipe-names"></datalist>
+<fieldset><legend>Tag friends</legend><div id="share-tags" class="pills"></div></fieldset><p id="share-bad" class="best" role="alert"></p><button class="main wide">Post</button></form></div></dialog>
+<dialog id="cook-mode" aria-labelledby="cook-name"><div class="bar"><div><p id="cook-name"></p><p id="cook-count" class="sub"></p></div><button type="button" id="cook-close">Close</button></div><span class="track" aria-hidden="true"><i id="cook-bar"></i></span>
+<div id="cook-body"><p id="cook-step" tabindex="-1"></p><div id="cook-start"></div><div id="cook-heat"></div><details id="cook-list"><summary>Ingredients</summary><ul id="cook-items"></ul></details></div>
+<ul id="cook-timers"></ul><p id="cook-say" role="status"></p><div class="ctl"><button type="button" id="cook-prev">Back</button><button type="button" class="main" id="cook-next">Next step</button></div></dialog>
+<dialog id="cooked" aria-labelledby="cooked-text"><div class="sheet"><h2 id="cooked-text"></h2><div class="after"><button type="button" class="main" data-after="log">Log what I ate</button><button type="button" class="main" data-after="share">Share a photo</button><button type="button" data-after="done">Done</button></div><button type="button" class="undo" data-after="undo">Undo, I didn't cook this</button></div></dialog>
+<dialog id="person" aria-labelledby="person-name"><div class="sheet"><div class="bar"><h2 id="person-name"></h2><button type="button" id="person-close">Close</button></div><div id="person-body"></div></div></dialog>
+<dialog id="suggest" aria-labelledby="suggest-title"><div class="sheet"><div class="bar"><h2 id="suggest-title">Suggest something</h2><button type="button" id="suggest-close">Close</button></div>
+<form id="suggest-form" novalidate><fieldset><legend class="sub">What kind?</legend><div class="pills"><label class="pill" for="sk-idea"><input type="radio" name="suggest-kind" id="sk-idea" value="idea" checked>An idea</label><label class="pill" for="sk-problem"><input type="radio" name="suggest-kind" id="sk-problem" value="problem">Something's wrong</label><label class="pill" for="sk-recipe"><input type="radio" name="suggest-kind" id="sk-recipe" value="recipe">A recipe to add</label></div></fieldset>
+<label for="suggest-text">Your suggestion<textarea id="suggest-text" rows="5" maxlength="1000"></textarea></label><p class="sub">We don't see who sent it, so we can't reply. Please leave out names, health details and contact info.</p>
+<p id="suggest-bad" class="best" role="alert"></p><button class="main wide" id="suggest-send">Send</button></form></div></dialog>
+<dialog id="send" aria-labelledby="send-title"><div class="sheet"><div class="bar"><h2 id="send-title"></h2><button type="button" id="send-close">Close</button></div>
+<label for="send-text">Your message. Change anything you like.<textarea id="send-text" rows="11"></textarea></label>
+<div class="ctl"><button type="button" class="main" id="send-share">Choose an app</button><button type="button" class="main" id="send-copy">Copy message</button><a class="go" id="send-whatsapp" target="_blank" rel="noopener">WhatsApp</a></div><p id="send-note" role="status"></p>
+<p class="sub">It only includes the recipe, never your diet or allergies.</p></div></dialog>
+<dialog id="food-sheet" aria-labelledby="food-title"><div class="sheet"><div class="bar"><h2 id="food-title"></h2><button type="button" id="food-close">Close</button></div><div id="food-body"></div></div></dialog>
+<div id="toast" role="status" hidden><span id="toast-text"></span><button type="button" id="toast-undo">Undo</button></div>
+<footer><button type="button" class="suggest" data-suggest>Suggest something</button><p>This app only helps you compare. It is not responsible for your purchases, and prices, stock and ingredients can change. It never asks for your location: directions open in Google Maps. This is a student project, not affiliated with any store.</p><p>Prices come from <a target="_blank" rel="noopener" href="https://jacobfilipp.com/hammer/">Project Hammer</a> by Jacob Filipp, used with his permission. Loose food is priced at a usual weight, so your total depends on the scale.</p><p>Some recipes are adapted from the <a target="_blank" rel="noopener" href="https://en.wikibooks.org/wiki/Cookbook">Wikibooks Cookbook</a> under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Each one links to its original.</p></footer>
+<nav id="tabs" aria-label="Main">
+<a id="tab-home" href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 9.500V20h5v-6h4v6h5V9.500"/></svg><span>Home</span></a>
+<a id="tab-cook" href="#recipes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM2 10h20M9 6c0-2 2-1 2-3M14 6c0-2 2-1 2-3"/></svg><span>Cook</span></a>
+<a id="tab-shop" href="#compare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8zM7.500 8.500h.01"/></svg><span>Shop</span></a>
+<a id="tab-goals" href="#goals"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-7M22 20H2"/></svg><span>Goals</span></a>
+<a id="tab-friends" href="#feed"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6M16 4.500a4 4 0 0 1 0 7M18 14.500c3 .7 4 2.700 4 5.500"/></svg><span>Friends</span></a></nav>
+<script src="config.js"></script>
+<script src="prices.js"></script>
+<script src="needs.js"></script>
+<script src="recipes.js"></script>
+<script src="wikibooks.js"></script>
+<script src="wikibooks-more.js"></script><script src="dishes.js"></script>
+<script src="nutrition.js"></script>
+<script src="app.js"></script>
+<script src="profile.js"></script>
+<script src="rewards.js"></script>
+<script src="kitchen.js"></script>
+<script src="plan.js"></script>
+<script src="budget.js"></script>
+<script src="cook.js"></script>
+<script src="goals.js"></script>
+<script src="friends.js"></script>
+<script src="send.js"></script>
+<script src="suggest.js"></script>
+<script src="cloud.js"></script>
+<script src="home.js"></script>
+<script src="page.js"></script></body></html>
